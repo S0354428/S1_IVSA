@@ -1,0 +1,569 @@
+subject_id,day_index,session_type,body_weight,lavage_status
+A3,1,reinstatement,199,NA
+A4,1,reinstatement,NA,NA
+A6,1,reinstatement,403,NA
+A8,1,reinstatement,411,NA
+A3,1,induction,256.6,NA
+A4,1,induction,NA,NA
+A6,1,induction,429.5,NA
+A8,1,induction,442.3,NA
+A3,10,acquisition,252,12
+A4,10,acquisition,NA,NA
+A6,10,acquisition,402.5,NA
+A8,10,acquisition,417.6,NA
+A3,9,acquisition,263,4
+A4,9,acquisition,237,NA
+A6,9,acquisition,404.1,NA
+A8,9,acquisition,401.6,NA
+A3,8,acquisition,258.2,4
+A4,8,acquisition,244.6,NA
+A6,8,acquisition,404.1,NA
+A8,8,acquisition,410.3,NA
+A3,7,acquisition,266.6,2
+A4,7,acquisition,248.8,4
+A6,7,acquisition,415,NA
+A8,7,acquisition,413,NA
+A3,6,acquisition,263,1
+A4,6,acquisition,250.1,4
+A6,6,acquisition,422.3,NA
+A8,6,acquisition,422,NA
+A3,5,acquisition,273.8,34
+A4,5,acquisition,258.2,4
+A6,5,acquisition,427.1,NA
+A8,5,acquisition,429.4,NA
+A3,4,acquisition,281,12
+A4,4,acquisition,265.5,3
+A6,4,acquisition,435.9,NA
+A8,4,acquisition,444.6,NA
+A3,3,acquisition,288,3
+A4,3,acquisition,269.2,4
+A6,3,acquisition,442.1,NA
+A8,3,acquisition,457.3,NA
+A3,2,acquisition,289,3
+A4,2,acquisition,279,4
+A6,2,acquisition,452.8,NA
+A8,2,acquisition,465.5,NA
+A3,1,acquisition,304.4,3
+A4,1,acquisition,278.4,34
+A6,1,acquisition,469.7,NA
+A8,1,acquisition,495.8,NA
+A3,4,food training,277.5,2
+A4,4,food training,249.8,3
+A6,4,food training,449.5,NA
+A8,4,food training,465.2,NA
+A3,3,food training,277.5,4
+A4,3,food training,259.4,2
+A6,3,food training,461.3,NA
+A8,3,food training,473.8,NA
+A3,2,food training,286.9,2
+A4,2,food training,269.4,3
+A6,2,food training,471.5,NA
+A8,2,food training,495.4,NA
+A3,1,food training,283.3,1
+A4,1,food training,269.3,3
+A6,1,food training,477.1,NA
+A8,1,food training,488.8,NA
+FeV1,1,reinstatement,398.6,NA
+FeV2,1,reinstatement,253.1,NA
+FeV3,1,reinstatement,306.3,NA
+FeV4,1,reinstatement,284.6,NA
+FeV5,1,reinstatement,257.5,NA
+FeV6,1,reinstatement,298.4,NA
+FeV7,1,reinstatement,NA,NA
+FeV1,1,induction,405.6,NA
+FeV2,1,induction,255.4,NA
+FeV3,1,induction,312.1,NA
+FeV4,1,induction,288.4,NA
+FeV5,1,induction,262.4,NA
+FeV6,1,induction,305.8,NA
+FeV7,1,induction,NA,NA
+FeV1,10,abstinence,409.5,NA
+FeV2,10,abstinence,264.7,NA
+FeV3,10,abstinence,317.5,NA
+FeV4,10,abstinence,295.9,NA
+FeV5,10,abstinence,268.2,NA
+FeV6,10,abstinence,314.9,NA
+FeV7,10,abstinence,NA,NA
+FeV1,9,abstinence,413.9,NA
+FeV2,9,abstinence,262.1,NA
+FeV3,9,abstinence,317.6,NA
+FeV4,9,abstinence,292.9,NA
+FeV5,9,abstinence,274.3,NA
+FeV6,9,abstinence,330.6,NA
+FeV7,9,abstinence,NA,NA
+FeV1,4,abstinence,370,NA
+FeV2,4,abstinence,290,NA
+FeV3,4,abstinence,310,NA
+FeV4,4,abstinence,280,NA
+FeV5,4,abstinence,275,NA
+FeV6,4,abstinence,315,NA
+FeV7,4,abstinence,NA,NA
+FeV1,10,acquisition,327.7,NA
+FeV2,10,acquisition,210.8,NA
+FeV3,10,acquisition,295.8,NA
+FeV4,10,acquisition,254.2,NA
+FeV5,10,acquisition,232.4,NA
+FeV6,10,acquisition,260.8,NA
+FeV7,10,acquisition,NA,NA
+FeV1,9,acquisition,330.4,NA
+FeV2,9,acquisition,216.4,NA
+FeV3,9,acquisition,295.4,NA
+FeV4,9,acquisition,258.6,NA
+FeV5,9,acquisition,238.9,NA
+FeV6,9,acquisition,254,NA
+FeV7,9,acquisition,NA,NA
+FeV1,8,acquisition,334.9,NA
+FeV2,8,acquisition,223,NA
+FeV3,8,acquisition,298.8,NA
+FeV4,8,acquisition,256.9,NA
+FeV5,8,acquisition,237.6,NA
+FeV6,8,acquisition,264.5,NA
+FeV7,8,acquisition,207.9,NA
+FeV1,7,acquisition,343.8,NA
+FeV2,7,acquisition,226.4,NA
+FeV3,7,acquisition,301.9,NA
+FeV4,7,acquisition,257.5,NA
+FeV5,7,acquisition,240.9,NA
+FeV6,7,acquisition,268.4,NA
+FeV7,7,acquisition,215.9,NA
+FeV1,6,acquisition,348.8,NA
+FeV2,6,acquisition,227.1,NA
+FeV3,6,acquisition,302.2,NA
+FeV4,6,acquisition,262,NA
+FeV5,6,acquisition,244.9,NA
+FeV6,6,acquisition,271.1,NA
+FeV7,6,acquisition,216,NA
+FeV1,5,acquisition,340.9,NA
+FeV2,5,acquisition,233.9,NA
+FeV3,5,acquisition,306.1,NA
+FeV4,5,acquisition,361.2,NA
+FeV5,5,acquisition,276.4,NA
+FeV6,5,acquisition,250.5,NA
+FeV7,5,acquisition,218.4,NA
+FeV1,4,acquisition,353.1,NA
+FeV2,4,acquisition,232.8,NA
+FeV3,4,acquisition,307.4,NA
+FeV4,4,acquisition,269.7,NA
+FeV5,4,acquisition,252.4,NA
+FeV6,4,acquisition,277.3,NA
+FeV7,4,acquisition,223.7,NA
+FeV1,3,acquisition,360,NA
+FeV2,3,acquisition,235.3,NA
+FeV3,3,acquisition,311,NA
+FeV4,3,acquisition,270.8,NA
+FeV5,3,acquisition,250.5,NA
+FeV6,3,acquisition,280.1,NA
+FeV7,3,acquisition,224.8,NA
+FeV1,2,acquisition,358,NA
+FeV2,2,acquisition,236.4,NA
+FeV3,2,acquisition,303.5,NA
+FeV4,2,acquisition,272.2,NA
+FeV5,2,acquisition,247,NA
+FeV6,2,acquisition,284.3,NA
+FeV7,2,acquisition,223.1,NA
+FeV1,1,acquisition,371.6,NA
+FeV2,1,acquisition,241.7,NA
+FeV3,1,acquisition,312.8,NA
+FeV4,1,acquisition,268,NA
+FeV5,1,acquisition,257.3,NA
+FeV6,1,acquisition,286.9,NA
+FeV7,1,acquisition,228.7,NA
+FeV1,5,food training,349.6,NA
+FeV2,5,food training,235,NA
+FeV3,5,food training,301.6,NA
+FeV4,5,food training,274.3,NA
+FeV5,5,food training,251.8,NA
+FeV6,5,food training,275,NA
+FeV7,5,food training,214.7,NA
+FeV1,4,food training,349.6,NA
+FeV2,4,food training,235.2,NA
+FeV3,4,food training,295.5,NA
+FeV4,4,food training,276.8,NA
+FeV5,4,food training,249.1,NA
+FeV6,4,food training,278.7,NA
+FeV7,4,food training,217.1,NA
+FeV1,3,food training,354.4,NA
+FeV2,3,food training,236.2,NA
+FeV3,3,food training,306.2,NA
+FeV4,3,food training,275.6,NA
+FeV5,3,food training,249.6,NA
+FeV6,3,food training,278.9,NA
+FeV7,3,food training,221.9,NA
+FeV1,2,food training,362.7,NA
+FeV2,2,food training,240.5,NA
+FeV3,2,food training,309.9,NA
+FeV4,2,food training,277,NA
+FeV5,2,food training,254.3,NA
+FeV6,2,food training,282,NA
+FeV7,2,food training,221.8,NA
+FeV1,1,food training,369.1,NA
+FeV2,1,food training,249,NA
+FeV3,1,food training,317.1,NA
+FeV4,1,food training,288.5,NA
+FeV5,1,food training,263.6,NA
+FeV6,1,food training,286.6,NA
+FeV7,1,food training,228.4,NA
+MW1,1,reinstatement,336.2,NA
+MW2,1,reinstatement,292.5,NA
+MW4,1,reinstatement,356.3,NA
+FW5,1,reinstatement,294.9,3
+FW6,1,reinstatement,299.5,23
+FW7,1,reinstatement,355.3,12
+FW8,1,reinstatement,286.7,3
+MW1,3,incubation,337.7,NA
+MW2,3,incubation,296.5,NA
+MW4,3,incubation,361.2,NA
+FW5,3,incubation,298.2,NA
+FW6,3,incubation,302.9,NA
+FW7,3,incubation,358.5,NA
+FW8,3,incubation,291,NA
+MW1,2,incubation,341.6,NA
+MW2,2,incubation,301.5,NA
+MW4,2,incubation,365.1,NA
+FW5,2,incubation,298.3,NA
+FW6,2,incubation,304,NA
+FW7,2,incubation,363.6,NA
+FW8,2,incubation,292.7,NA
+MW1,1,incubation,348.2,NA
+MW2,1,incubation,306.5,NA
+MW4,1,incubation,362,NA
+FW5,1,incubation,301.7,NA
+FW6,1,incubation,305,NA
+FW7,1,incubation,365.7,NA
+FW8,1,incubation,293.5,NA
+MW1,1,induction,353.7,NA
+MW2,1,induction,314,NA
+MW4,1,induction,368.1,NA
+FW5,1,induction,305.1,3
+FW6,1,induction,307.3,12
+FW7,1,induction,364.9,12
+FW8,1,induction,294.1,3
+MW1,10,abstinence,359.9,NA
+MW2,10,abstinence,326.4,NA
+MW4,10,abstinence,382,NA
+FW5,10,abstinence,311.1,NA
+FW6,10,abstinence,315.5,NA
+FW7,10,abstinence,372.3,NA
+FW8,10,abstinence,298.8,NA
+MW1,9,abstinence,376.5,NA
+MW2,9,abstinence,343.1,NA
+MW4,9,abstinence,394.1,NA
+FW5,9,abstinence,308.5,NA
+FW6,9,abstinence,311.5,NA
+FW7,9,abstinence,380.4,NA
+FW8,9,abstinence,304.7,NA
+MW1,6,abstinence,338,NA
+MW2,6,abstinence,370,NA
+MW4,6,abstinence,320,NA
+FW5,6,abstinence,315,NA
+FW6,6,abstinence,310,NA
+FW7,6,abstinence,365,NA
+FW8,6,abstinence,310,NA
+MW1,10,acquisition,283.5,NA
+MW2,10,acquisition,260.9,NA
+MW4,10,acquisition,301.7,NA
+FW5,10,acquisition,297.2,3
+FW6,10,acquisition,291.7,3
+FW7,10,acquisition,376.3,1
+FW8,10,acquisition,294.7,1
+MW1,9,acquisition,285.2,NA
+MW2,9,acquisition,275.5,NA
+MW4,9,acquisition,303.6,NA
+FW5,9,acquisition,302.3,24
+FW6,9,acquisition,290.1,4
+FW7,9,acquisition,378.3,41
+FW8,9,acquisition,299.6,41
+MW1,8,acquisition,285.1,NA
+MW2,8,acquisition,264,NA
+MW4,8,acquisition,300.5,NA
+FW5,8,acquisition,301.4,23
+FW6,8,acquisition,291.8,3
+FW7,8,acquisition,374.5,41
+FW8,8,acquisition,297.4,41
+MW1,7,acquisition,288.8,NA
+MW2,7,acquisition,270.6,NA
+MW4,7,acquisition,303.8,NA
+FW5,7,acquisition,306.5,41
+FW6,7,acquisition,293.1,4
+FW7,7,acquisition,371.1,41
+FW8,7,acquisition,295.9,34
+MW1,6,acquisition,289.3,NA
+MW2,6,acquisition,271.5,NA
+MW4,6,acquisition,302.7,NA
+FW5,6,acquisition,307.8,1
+FW6,6,acquisition,290.8,2
+FW7,6,acquisition,370.9,2
+FW8,6,acquisition,297.8,3
+MW1,5,acquisition,289.6,NA
+MW2,5,acquisition,278.3,NA
+MW4,5,acquisition,306.3,NA
+FW5,5,acquisition,306.2,34
+FW6,5,acquisition,294,1
+FW7,5,acquisition,374.3,12
+FW8,5,acquisition,299.1,12
+MW1,4,acquisition,294.2,NA
+MW2,4,acquisition,277.1,NA
+MW4,4,acquisition,306.8,NA
+FW5,4,acquisition,304.9,2
+FW6,4,acquisition,298.2,2
+FW7,4,acquisition,382.4,4
+FW8,4,acquisition,299.8,34
+MW1,3,acquisition,291.8,NA
+MW2,3,acquisition,279.7,NA
+MW4,3,acquisition,309.5,NA
+FW5,3,acquisition,306.7,1
+FW6,3,acquisition,297,1
+FW7,3,acquisition,387.1,4
+FW8,3,acquisition,297,23
+MW1,2,acquisition,291.8,NA
+MW2,2,acquisition,279.7,NA
+MW4,2,acquisition,309.5,NA
+FW5,2,acquisition,306.7,41
+FW6,2,acquisition,297,4
+FW7,2,acquisition,387.1,3
+FW8,2,acquisition,297,1
+MW1,1,acquisition,302.1,NA
+MW2,1,acquisition,286.5,NA
+MW4,1,acquisition,309,NA
+FW5,1,acquisition,316.6,34
+FW6,1,acquisition,307.6,4
+FW7,1,acquisition,360,2
+FW8,1,acquisition,308.9,34
+MW1,5,food training,256,NA
+MW2,5,food training,255.6,NA
+MW4,5,food training,270.6,NA
+FW5,5,food training,319.9,4
+FW6,5,food training,291.4,1
+FW7,5,food training,371,34
+FW8,5,food training,301.8,4
+MW1,4,food training,357,NA
+MW2,4,food training,245.2,NA
+MW4,4,food training,269.4,NA
+FW5,4,food training,322.2,34
+FW6,4,food training,295.1,4
+FW7,4,food training,371.2,12
+FW8,4,food training,305.2,34
+MW1,3,food training,258.4,NA
+MW2,3,food training,248.6,NA
+MW4,3,food training,269.6,NA
+FW5,3,food training,322.4,12
+FW6,3,food training,298,34
+FW7,3,food training,370.1,1
+FW8,3,food training,303.3,12
+MW1,2,food training,261.4,NA
+MW2,2,food training,251.7,NA
+MW4,2,food training,276.6,NA
+FW5,2,food training,327.8,1
+FW6,2,food training,306.2,23
+FW7,2,food training,382.4,4
+FW8,2,food training,309.8,41
+MW1,1,food training,260.9,NA
+MW2,1,food training,232.7,NA
+MW4,1,food training,276.9,NA
+FW5,1,food training,324.6,4
+FW6,1,food training,300.1,12
+FW7,1,food training,384.5,34
+FW8,1,food training,308.3,4
+D1,1,induction,266.1,NA
+D2,1,induction,308.6,NA
+D3,1,induction,NA,NA
+D4,1,induction,466.5,NA
+D5,1,induction,431.1,NA
+D6,1,induction,502.9,NA
+D7,1,induction,275.6,NA
+D8,1,induction,291.4,NA
+D1,10,acquisition,224.9,3
+D2,10,acquisition,264.5,3
+D3,10,acquisition,412.8,NA
+D4,10,acquisition,393.1,NA
+D5,10,acquisition,364.3,NA
+D6,10,acquisition,418.5,NA
+D7,10,acquisition,233.1,3
+D8,10,acquisition,251.6,23
+D1,9,acquisition,227,NA
+D2,9,acquisition,265.2,NA
+D3,9,acquisition,421.7,NA
+D4,9,acquisition,401.1,NA
+D5,9,acquisition,364.3,NA
+D6,9,acquisition,419.5,NA
+D7,9,acquisition,233.8,NA
+D8,9,acquisition,254.3,NA
+D1,8,acquisition,227.7,34
+D2,8,acquisition,263.2,2
+D3,8,acquisition,416.7,NA
+D4,8,acquisition,397,NA
+D5,8,acquisition,366.5,NA
+D6,8,acquisition,417.6,NA
+D7,8,acquisition,232.7,3
+D8,8,acquisition,251.1,3
+D1,7,acquisition,230.2,3
+D2,7,acquisition,265.9,3
+D3,7,acquisition,423.2,NA
+D4,7,acquisition,400.7,NA
+D5,7,acquisition,367.8,NA
+D6,7,acquisition,422.1,NA
+D7,7,acquisition,233.7,34
+D8,7,acquisition,254.6,3
+D1,6,acquisition,232.8,23
+D2,6,acquisition,267.6,3
+D3,6,acquisition,425.8,NA
+D4,6,acquisition,397,NA
+D5,6,acquisition,370.9,NA
+D6,6,acquisition,420.5,NA
+D7,6,acquisition,236.1,4
+D8,6,acquisition,255.5,3
+D1,5,acquisition,243.2,NA
+D2,5,acquisition,271.8,NA
+D3,5,acquisition,426.6,NA
+D4,5,acquisition,417,NA
+D5,5,acquisition,373.3,NA
+D6,5,acquisition,431.8,NA
+D7,5,acquisition,250.3,NA
+D8,5,acquisition,259.4,NA
+D1,4,acquisition,238.2,NA
+D2,4,acquisition,269.5,NA
+D3,4,acquisition,430.9,NA
+D4,4,acquisition,406.8,NA
+D5,4,acquisition,368.7,NA
+D6,4,acquisition,436.8,NA
+D7,4,acquisition,248,NA
+D8,4,acquisition,257,NA
+D1,3,acquisition,238.3,NA
+D2,3,acquisition,262.4,NA
+D3,3,acquisition,429.3,NA
+D4,3,acquisition,401.3,NA
+D5,3,acquisition,373.1,NA
+D6,3,acquisition,433.3,NA
+D7,3,acquisition,240.6,NA
+D8,3,acquisition,258.1,NA
+D1,2,acquisition,238.8,NA
+D2,2,acquisition,267.7,NA
+D3,2,acquisition,422.6,NA
+D4,2,acquisition,406.9,NA
+D5,2,acquisition,370,NA
+D6,2,acquisition,430.2,NA
+D7,2,acquisition,240,NA
+D8,2,acquisition,259.6,NA
+D1,5,food training,243.2,NA
+D2,5,food training,271.8,NA
+D3,5,food training,426.6,NA
+D4,5,food training,417,NA
+D5,5,food training,373.3,NA
+D6,5,food training,431.8,NA
+D7,5,food training,250.3,NA
+D8,5,food training,259.4,NA
+D1,4,food training,244.2,NA
+D2,4,food training,268.3,NA
+D3,4,food training,430.1,NA
+D4,4,food training,412.1,NA
+D5,4,food training,372.2,NA
+D6,4,food training,433.7,NA
+D7,4,food training,248.4,NA
+D8,4,food training,262.5,NA
+D1,3,food training,242.1,NA
+D2,3,food training,270.8,NA
+D3,3,food training,426.1,NA
+D4,3,food training,416.4,NA
+D5,3,food training,386.4,NA
+D6,3,food training,435.5,NA
+D7,3,food training,252,NA
+D8,3,food training,264.3,NA
+D1,2,food training,247.7,NA
+D2,2,food training,267.5,NA
+D3,2,food training,421.5,NA
+D4,2,food training,418.6,NA
+D5,2,food training,385.4,NA
+D6,2,food training,434.4,NA
+D7,2,food training,257.9,NA
+D8,2,food training,265.4,NA
+D1,1,food training,253.6,NA
+D2,1,food training,272.8,NA
+D3,1,food training,430.5,NA
+D4,1,food training,419.3,NA
+D5,1,food training,389.7,NA
+D6,1,food training,433.3,NA
+D7,1,food training,261.8,NA
+D8,1,food training,265.1,NA
+D1,1,reinstatement,NA,NA
+D2,1,reinstatement,NA,NA
+D3,1,reinstatement,NA,NA
+D4,1,reinstatement,NA,NA
+D5,1,reinstatement,NA,NA
+D6,1,reinstatement,NA,NA
+D7,1,reinstatement,NA,NA
+D8,1,reinstatement,NA,NA
+R4,1,reinstatement,497.4,NA
+R5,1,reinstatement,NA,NA
+R6,1,reinstatement,537.7,NA
+R7,1,reinstatement,NA,NA
+R8,1,reinstatement,371.8,NA
+R4,1,induction,517.9,NA
+R5,1,induction,336.7,NA
+R6,1,induction,541.3,NA
+R7,1,induction,NA,NA
+R8,1,induction,394.1,NA
+R4,10,acquisition,478.3,NA
+R5,10,acquisition,314.9,NA
+R6,10,acquisition,NA,NA
+R7,10,acquisition,NA,NA
+R8,10,acquisition,337.5,NA
+R4,9,acquisition,478.1,NA
+R5,9,acquisition,316.6,NA
+R6,9,acquisition,501.6,NA
+R7,9,acquisition,NA,NA
+R8,9,acquisition,344.9,NA
+R4,8,acquisition,487.7,NA
+R5,8,acquisition,321.9,NA
+R6,8,acquisition,513.1,NA
+R7,8,acquisition,NA,NA
+R8,8,acquisition,348.4,NA
+R4,7,acquisition,479.1,NA
+R5,7,acquisition,320.7,NA
+R6,7,acquisition,511.9,NA
+R7,7,acquisition,NA,NA
+R8,7,acquisition,347.7,NA
+R4,6,acquisition,484.7,NA
+R5,6,acquisition,321.6,NA
+R6,6,acquisition,513.1,NA
+R7,6,acquisition,NA,NA
+R8,6,acquisition,347.7,NA
+R4,5,acquisition,486.7,NA
+R5,5,acquisition,321,NA
+R6,5,acquisition,521.2,NA
+R7,5,acquisition,212.6,NA
+R8,5,acquisition,346.5,NA
+R4,4,acquisition,492.5,NA
+R5,4,acquisition,325.9,NA
+R6,4,acquisition,515.5,NA
+R7,4,acquisition,214.3,NA
+R8,4,acquisition,352.7,NA
+R4,3,acquisition,503.6,NA
+R5,3,acquisition,330.3,NA
+R6,3,acquisition,525.5,NA
+R7,3,acquisition,224.8,NA
+R8,3,acquisition,355.6,NA
+R4,2,acquisition,509.9,NA
+R5,2,acquisition,337.5,NA
+R6,2,acquisition,524.4,NA
+R7,2,acquisition,224.3,NA
+R8,2,acquisition,359.4,NA
+R4,1,acquisition,500.6,NA
+R5,1,acquisition,341.6,NA
+R6,1,acquisition,533,NA
+R7,1,acquisition,244.6,NA
+R8,1,acquisition,370.4,NA
+R4,3,food training,466.2,NA
+R5,3,food training,291.6,NA
+R6,3,food training,512.8,NA
+R7,3,food training,251.1,NA
+R8,3,food training,321,NA
+R4,2,food training,473.6,NA
+R5,2,food training,299.3,NA
+R6,2,food training,511.4,NA
+R7,2,food training,255.8,NA
+R8,2,food training,327.4,NA
+R4,1,food training,478,NA
+R5,1,food training,305.5,NA
+R6,1,food training,519.9,NA
+R7,1,food training,254,NA
+R8,1,food training,334.8,NA

@@ -1,24 +1,28 @@
 #ifndef PARSER_H
 #define PARSER_H
 
-#define MAX_BINS 500
-#define MAX_SESSIONS 100
+#include "session.h"
 
-typedef struct
-{
-    char subject[50];
-    
-    int num_bins;
-    int num_intervals;
-    int hit_h_terminator; // Flag to stop reading H after -1.000
+/*
+ * Program to parse our raw medpc data
+ *
+ * Ownership / memory:
+ * 	This function allocates *out_sessions on the heap. It also
+ * 	allocates a -> latency array (heap) for ecah parsed session that
+ * 	had H-array data. The caller owns all of that memory and must
+ * 	release it with free_session_array() when done. 
+ *
+ * Returns:
+ * 	The number of sessions parsed (>=0) on success, or -1 if the
+ * 	file could not be opened. 
+ */
 
-    double infusions[MAX_BINS];
-    double active[MAX_BINS];
-    double inactive[MAX_BINS];
-    double inter_infusion[MAX_BINS];
+int parse_mpc_file(const char *filepath, Session **out_sessions);
 
-} Session;
+// free_session_array()
+// Releases everything parse_mpc_file() allocated for these n
+// sessions
 
-int read_all_sessions(char filename[], Session sessions[]);
+void free_session_array(Session *sessions, int n);
 
-#endif
+#endif //PARSER_H
