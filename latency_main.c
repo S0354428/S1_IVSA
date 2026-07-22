@@ -20,26 +20,20 @@ static int is_coc_file(const char *filename) {
     return strncmp(filename, "Coc", 3) == 0;
 }
 
-static void print_latency_minutes(const Session *s) {
-    printf("Subject: %s, Date: %s, Box: %d, Type: %d\n",
-           s->subject_id, s->date, s->box, s->session_type);
-    
+static void write_latency_csv(FILE *out, const Session *s) {
     if (s->n_latencies > 0 && s->latency) {
         double cumulative = 0.0;
-        printf("  Infusion # | Interval (min) | Cumulative (min)\n");
-        printf("  -----------|----------------|------------------\n");
         for (int i = 0; i < s->n_latencies; i++) {
             double interval = s->latency[i];
             cumulative += interval;
-            printf("  %11d | %14.3f | %16.3f\n", i + 1, interval, cumulative);
+            fprintf(out, "%s,%s,%d,%d,%d,%.3f,%.3f\n",
+                    s->subject_id, s->date, s->box, s->session_type,
+                    i + 1, interval, cumulative);
         }
-    } else {
-        printf("  No latency data (H array empty or not parsed)\n");
     }
-    printf("\n");
 }
 
-static int process_files(void) {
+static int process_files(const char *output_csv) {
     DIR *dir;
     struct dirent *entry;
     char filepath[MAX_PATH];
@@ -78,7 +72,16 @@ static int process_files(void) {
     }
     
     printf("Found %d Coc* data files\n", file_count);
-    printf("==========================================\n");
+    
+    FILE *out = fopen(output_csv, "w");
+    if (!out) {
+        fprintf(stderr, "Cannot open output file: %s\n", output_csv);
+        for (int i = 0; i < file_count; i++) free(files[i]);
+        return 1;
+    }
+    
+    // Write CSV header
+    fprintf(out, "subject_id,date,box,session_type,infusion_number,interval_minutes,cumulative_minutes\n");
     
     for (int i = 0; i < file_count; i++) {
         snprintf(filepath, MAX_PATH, "%s%s", DATA_DIR, files[i]);
@@ -88,7 +91,7 @@ static int process_files(void) {
         
         if (n_sessions > 0) {
             for (int s = 0; s < n_sessions; s++) {
-                print_latency_minutes(&sessions[s]);
+                write_latency_csv(out, &sessions[s]);
             }
             free_session_array(sessions, n_sessions);
         } else {
@@ -98,11 +101,15 @@ static int process_files(void) {
         free(files[i]);
     }
     
+    fclose(out);
+    printf("Wrote latency data to %s\n", output_csv);
     return 0;
 }
 
 int main(int argc, char *argv[]) {
-    (void)argc;
-    (void)argv;
-    return process_files();
+    if (argc != 2) {
+        fprintf(stderr, "Usage: %s <output.csv>\n", argv[0]);
+        return 1;
+    }
+    return process_files(argv[1]);
 }
