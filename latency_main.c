@@ -2,8 +2,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <dirent.h>
-#include "session.h"
-#include "parser.h"
+#include "include/session.h"
+#include "include/parser.h"
 
 #define DATA_DIR "data/"
 #define MAX_FILES 256
@@ -37,7 +37,7 @@ static void print_latency_minutes(const Session *s) {
     printf("\n");
 }
 
-int latency_main(int argc, char *argv[]) {
+static int process_files(void) {
     DIR *dir;
     struct dirent *entry;
     char filepath[MAX_PATH];
@@ -53,6 +53,12 @@ int latency_main(int argc, char *argv[]) {
     while ((entry = readdir(dir)) != NULL && file_count < MAX_FILES) {
         if (is_coc_file(entry->d_name) && ends_with_txt(entry->d_name)) {
             files[file_count] = strdup(entry->d_name);
+            if (!files[file_count]) {
+                fprintf(stderr, "strdup failed\n");
+                closedir(dir);
+                for (int i = 0; i < file_count; i++) free(files[i]);
+                return 1;
+            }
             file_count++;
         }
     }
@@ -91,4 +97,10 @@ int latency_main(int argc, char *argv[]) {
     }
     
     return 0;
+}
+
+int main(int argc, char *argv[]) {
+    (void)argc;
+    (void)argv;
+    return process_files();
 }
