@@ -4,8 +4,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <dirent.h>
-#include "include/session.h"
-#include "include/parser.h"
+#include "session.h"
+#include "parser.h"
 
 #define DATA_DIR "data/"
 #define MAX_FILES 256
