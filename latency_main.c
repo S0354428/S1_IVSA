@@ -37,7 +37,7 @@ static void print_latency_minutes(const Session *s) {
     printf("\n");
 }
 
-int main(int argc, char *argv[]) {
+int latency_main(int argc, char *argv[]) {
     DIR *dir;
     struct dirent *entry;
     char filepath[MAX_PATH];
