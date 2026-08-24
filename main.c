@@ -149,16 +149,17 @@ static const char *session_type_to_string(SessionType t)
 
 int main(int argc, char *argv[])
 {
-    if (argc != 3) {
+    if (argc != 4) {
         fprintf(stderr,
-            "Usage: %s <data_dir> <output.csv>\n"
+            "Usage: %s <data_dir> <observations.csv> <metadata.csv>\n"
             "  (expects subjects.csv and daily_metadata.csv inside <data_dir>)\n",
             argv[0]);
         return 1;
     }
 
-    const char *data_dir    = argv[1];
-    const char *output_path = argv[2];
+    const char *data_dir          = argv[1];
+    const char *observations_path = argv[2];
+    const char *metadata_path     = argv[3];
 
     /* subjects.csv and daily_metadata.csv are assumed to live right
        alongside the .txt exports, inside data_dir. If you ever want
@@ -281,26 +282,25 @@ int main(int argc, char *argv[])
     int matched = attach_metadata(all_sessions, all_count, &subjects, &daily);
     printf("Metadata fully matched: %d / %d session(s).\n", matched, all_count);
 
-    /* --- Write one combined, per-bin CSV: behavior + metadata together ---
-       This is the "sample of all our data with metadata appended" your
-       prof asked for -- one row per (subject, day, bin).
-
-       Sessions with n_bins == 0 (every induction session, and any
-       "dead" session that never actually started -- see
-       warn_if_session_looks_empty() in parser.c) don't have a single
-       real bin to iterate, so instead of vanishing from the CSV
-       entirely they get exactly one row with bin=-1. The per-bin
-       infusions/active/inactive columns are meaningless for that row
-       (written as 0); total_infusions/total_active/total_inactive
-       carry the real, continuous-counter values instead. Those same
-       total_* columns are also written on every OTHER row (repeated
-       across a session's bins) since, for a retest/reinstatement day
-       that got cut short mid-bin, they can run a little ahead of
-       sum(infusions across that session's bin rows) -- that's the
-       trailing partial bin MED-PC never got to close out, not a bug. */
-    FILE *out = fopen(output_path, "w");
-    if (out == NULL) {
-        fprintf(stderr, "ERROR: could not open %s for writing\n", output_path);
+    /* --- Split output into two CSV files ---
+       observations.csv: lean HMM-ready channels + ordering keys
+       metadata.csv: everything else for provenance/post-hoc analysis
+       Both files share (sequence_id, step_index) so rows can be joined
+       back together later if needed. */
+    FILE *obs_out = fopen(observations_path, "w");
+    if (obs_out == NULL) {
+        fprintf(stderr, "ERROR: could not open %s for writing\n", observations_path);
+        free_subject_table(&subjects);
+        free_daily_table(&daily);
+        free_session_array(all_sessions, all_count);
+        free(source_file);
+        free(trial_label);
+        return 1;
+    }
+    FILE *meta_out = fopen(metadata_path, "w");
+    if (meta_out == NULL) {
+        fprintf(stderr, "ERROR: could not open %s for writing\n", metadata_path);
+        fclose(obs_out);
         free_subject_table(&subjects);
         free_daily_table(&daily);
         free_session_array(all_sessions, all_count);
@@ -309,36 +309,22 @@ int main(int argc, char *argv[])
         return 1;
     }
 
-    /* elapsed_minutes/exposure_fraction are written on EVERY row (not
-       just the n_bins==0 partial-session row): for a full 180-min
-       acquisition day this doubles as a sanity check that Start Time:/
-       End Time: parsed correctly, and for a short induction/retest
-       session it's the real per-session exposure needed to scale the
-       frozen model's expected rate at decode time (rate *
-       exposure_fraction), instead of the flat x3 multiplier. */
-    /* obs_infusions/obs_active/obs_inactive mirror EXACTLY what
-       build_dataset() puts into the flattened Dataset for this row:
-       for a normal bin (n_bins > 0) that's just infusions/active/
-       inactive again; for the bin=-1 partial-session row it's the
-       session totals (total_infusions/total_active/total_inactive),
-       which is what actually gets fed to the model as that session's
-       one synthetic observation. infusions/active/inactive stay 0 on
-       that row on purpose (there's no real 30-min bin behind them) --
-       obs_* is the column to look at if you want to confirm a short
-       session's data is really reaching the model, without having to
-       cross-reference total_* yourself. */
-    fprintf(out,
-        "source_file,trial,subject_id,day_index,session_type,bin,infusions,active,inactive,"
-        "obs_infusions,obs_active,obs_inactive,"
+    fprintf(obs_out,
+        "sequence_id,step_index,obs_infusions,obs_active,obs_inactive,exposure_fraction\n");
+
+    fprintf(meta_out,
+        "sequence_id,step_index,source_file,trial,subject_id,day_index,session_type,bin,infusions,active,inactive,"
         "total_infusions,total_active,total_inactive,sessions_started,"
         "elapsed_minutes,exposure_fraction,"
         "sex,cohort,treatment_group,weight,lavage\n");
 
     for (int i = 0; i < all_count; i++) {
+        int sequence_id = i;
         Session *s = &all_sessions[i];
         int n_rows = (s->n_bins > 0) ? s->n_bins : 1;
 
         for (int r = 0; r < n_rows; r++) {
+            int step_index = r;
             int bin       = (s->n_bins > 0) ? r : -1;
             int infusions = (s->n_bins > 0) ? s->bin_infusions[r] : 0;
             int active    = (s->n_bins > 0) ? s->bin_active[r]    : 0;
@@ -351,11 +337,16 @@ int main(int argc, char *argv[])
             int obs_active    = (s->n_bins > 0) ? active    : s->total_active_responses;
             int obs_inactive  = (s->n_bins > 0) ? inactive  : s->total_inactive_responses;
 
-            fprintf(out, "%s,%s,%s,%d,%s,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%.3f,%.4f,%c,%d,%d,%.1f,%d\n",
+            fprintf(obs_out, "%d,%d,%d,%d,%d,%.4f\n",
+                    sequence_id, step_index,
+                    obs_infusions, obs_active, obs_inactive,
+                    s->exposure_fraction);
+
+            fprintf(meta_out, "%d,%d,%s,%s,%s,%d,%s,%d,%d,%d,%d,%d,%d,%d,%d,%.3f,%.4f,%c,%d,%d,%.1f,%d\n",
+                    sequence_id, step_index,
                     source_file[i], trial_label[i], s->subject_id, s->day_index,
                     session_type_to_string(s->session_type),
                     bin, infusions, active, inactive,
-                    obs_infusions, obs_active, obs_inactive,
                     s->total_infusions, s->total_active_responses, s->total_inactive_responses,
                     s->n_sessions_started,
                     s->elapsed_minutes, s->exposure_fraction,
@@ -363,8 +354,10 @@ int main(int argc, char *argv[])
                     s->weight, s->lavage);
         }
     }
-    fclose(out);
-    printf("Wrote %s\n", output_path);
+    fclose(obs_out);
+    fclose(meta_out);
+    printf("Wrote %s\n", observations_path);
+    printf("Wrote %s\n", metadata_path);
 
     /* --- Build the flattened Dataset too, ready for the HMM later ---
        NOTE: this hands EVERY parsed session to build_dataset(), as

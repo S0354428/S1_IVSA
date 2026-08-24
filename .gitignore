@@ -1,1 +1,13 @@
 .aider*
+
+# Build artifacts
+ivsa_hmm_forward
+ivsa_pipeline
+obj/
+
+# Data and results (public repo — keep local)
+observations.csv
+metadata.csv
+hmm_results_*.csv
+analysis_outputs/
+*.csv
