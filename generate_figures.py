@@ -15,6 +15,32 @@ def save(fig, path, description):
     print(f"{description}: {path}")
 
 
+def plot_grouped_state_boxplots(data, hue, hue_order, palette, output_path, legend_title):
+    fig, axes = plt.subplots(1, 3, figsize=(18, 6), sharey=False,
+                             gridspec_kw={"wspace": 0.04})
+    for ax, channel, label in zip(axes, ["active", "infusions", "inactive"],
+                                  ["Active lever", "Infusions", "Inactive lever"]):
+        sns.boxplot(
+            data=data,
+            x="decoded_state",
+            y=channel,
+            hue=hue,
+            hue_order=hue_order,
+            palette=palette,
+            gap=0,
+            width=0.9,
+            ax=ax,
+        )
+        ax.set(xlabel="decoded_state", ylabel=label, title=label)
+        if ax is not axes[0]:
+            ax.get_legend().remove()
+        else:
+            legend = ax.get_legend()
+            if legend is not None:
+                legend.set_title(legend_title)
+    save(fig, output_path, output_path.stem.replace("_", " ").title())
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("observations")
@@ -123,6 +149,38 @@ def main():
     sns.lineplot(data=history, x="iteration", y="total_log_likelihood", marker="o", ax=ax)
     ax.set(title="Baum-Welch log-likelihood convergence", ylabel="Total log-likelihood")
     save(fig, out / "loglik_convergence.png", "Log-likelihood convergence")
+
+    sex_data = merged[merged["sex"].isin(["F", "M"])].copy()
+    if not sex_data.empty:
+        plot_grouped_state_boxplots(
+            sex_data,
+            hue="sex",
+            hue_order=["F", "M"],
+            palette={"F": "#e45756", "M": "#4c78a8"},
+            output_path=out / "state_by_sex.png",
+            legend_title="sex",
+        )
+
+    weight_data = merged.copy()
+    positive_weight = weight_data["weight"] > 0
+    if positive_weight.any():
+        quantiles = weight_data.loc[positive_weight, "weight"].quantile([1 / 3, 2 / 3]).to_list()
+        weight_data.loc[positive_weight, "weight_group"] = pd.cut(
+            weight_data.loc[positive_weight, "weight"],
+            bins=[-float("inf"), quantiles[0], quantiles[1], float("inf")],
+            labels=["underweight", "normal", "overweight"],
+            include_lowest=True,
+        )
+        weight_data = weight_data[weight_data["weight_group"].notna()].copy()
+        if not weight_data.empty:
+            plot_grouped_state_boxplots(
+                weight_data,
+                hue="weight_group",
+                hue_order=["underweight", "normal", "overweight"],
+                palette={"underweight": "#4c78a8", "normal": "#f58518", "overweight": "#54a24b"},
+                output_path=out / "state_by_weight_group.png",
+                legend_title="weight_group",
+            )
 
     fig, ax = plt.subplots(figsize=(11, 6))
     sns.barplot(data=restarts, x="restart_index", y="final_log_likelihood",
