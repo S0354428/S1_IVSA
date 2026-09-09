@@ -68,3 +68,16 @@ clean:
 	rm -f $(OBJ_DIR)/*.o $(TARGET) $(HMM_TARGET)
 
 .PHONY: all clean
+
+# ----------------------------------------------------------------------
+# Analysis: generate publication-ready figures from HMM outputs
+# ----------------------------------------------------------------------
+
+HMM_PREFIX = hmm_results
+FIGURE_SCRIPT = generate_figures.py
+FIGURE_OUTDIR = analysis_outputs
+
+.PHONY: figures
+figures:
+	python3 $(FIGURE_SCRIPT) observations.csv metadata.csv $(HMM_PREFIX) $(FIGURE_OUTDIR) --params $(HMM_PREFIX)_bw_final_params.csv --diagnostics-prefix $(HMM_PREFIX)
+
