@@ -73,11 +73,8 @@ clean:
 # Analysis: generate publication-ready figures from HMM outputs
 # ----------------------------------------------------------------------
 
-HMM_PREFIX = hmm_results
-FIGURE_SCRIPT = generate_figures.py
-FIGURE_OUTDIR = analysis_outputs
+MODEL_DIR = analysis_outputs/k_sweep_results/k_07
 
 .PHONY: figures
 figures:
-	python3 $(FIGURE_SCRIPT) observations.csv metadata.csv $(HMM_PREFIX) $(FIGURE_OUTDIR) --params $(HMM_PREFIX)_bw_final_params.csv --diagnostics-prefix $(HMM_PREFIX)
-
+	python3 scripts/generate_hmm_interpretation.py --model-dir $(MODEL_DIR)

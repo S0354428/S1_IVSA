@@ -99,3 +99,42 @@ This writes `analysis_merged.csv` and publication-resolution PNG figures.
 Acquisition trajectories are plotted per `subject_id` in a facet grid when
 there are many animals; induction and reinstatement sessions are excluded
 from that chronological figure.
+
+The primary BIC-selected analysis is now the per-k output at
+`analysis_outputs/k_sweep_results/k_07/`. Run `make figures` to generate its
+dynamic-K interpretation tables and figures. The legacy top-level
+`analysis_outputs/analysis_merged.csv` remains a k=3 compatibility artifact.
+
+Interpretation outputs for another already-fitted model can be generated
+without retraining:
+
+```bash
+python3 scripts/generate_hmm_interpretation.py \
+  --model-dir analysis_outputs/k_sweep_results/k_05
+```
+
+The interpretation driver discovers K from the merged gamma columns, validates
+the merged, posterior, Viterbi, xi, and parameter files in
+`interpretation/model_integrity.csv`, and reports generic low-occupancy
+diagnostics plus transition self-probabilities and expected dwell/run lengths.
+Existing fitted outputs are inputs; the driver does not overwrite model files.
+
+To compare the requested fitted models:
+
+```bash
+python3 scripts/compare_hmm_models.py
+```
+
+This writes `analysis_outputs/k_sweep_results/model_comparison/`. Profile
+matching uses globally standardized behavioral means and Hungarian
+minimum-cost assignment. State numbers are local labels within each K and
+must not be interpreted as shared biological identities across models.
+
+## Generated-output hygiene
+
+The raw `data/` directory and source files are the reproducible inputs.
+`observations.csv`, `metadata.csv`, binaries, object files, root-level
+`hmm_results_*.csv`, and generated `analysis_outputs/` figures/tables are
+local build or analysis products and may be removed. Regenerate them with the
+commands above; see `ANALYSIS_PROVENANCE.md` for the current cleaned-result
+record and reproduction order.

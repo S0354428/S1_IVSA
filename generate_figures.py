@@ -51,6 +51,8 @@ COLORS = {
     },
 }
 
+STATE_FALLBACK_COLORS = sns.color_palette("husl", 24).as_hex()
+
 CHANNEL_PLOT_ORDER = [
     ("active", "Active lever"),
     ("infusions", "Infusions"),
@@ -97,6 +99,63 @@ def save(fig, path, description):
     fig.savefig(path, dpi=300, bbox_inches="tight")
     plt.close(fig)
     print(f"{description}: {path}")
+
+
+def state_color(state):
+    """Return a stable color for any zero-based HMM state."""
+    state = int(state)
+    if state in COLORS["states"]:
+        return COLORS["states"][state]
+    return STATE_FALLBACK_COLORS[state % len(STATE_FALLBACK_COLORS)]
+
+
+def gamma_columns(frame):
+    """Return gamma columns in numeric state order."""
+    columns = [column for column in frame.columns if column.startswith("gamma_state")]
+    try:
+        return sorted(columns, key=lambda column: int(column.removeprefix("gamma_state")))
+    except ValueError as error:
+        raise ValueError("Gamma columns must use the gamma_stateN naming convention") from error
+
+
+def merge_analysis(observations_path, metadata_path, hmm_prefix, params_path, output_path):
+    """Merge one fitted k's decoded states and posterior probabilities with metadata."""
+    observations = pd.read_csv(observations_path)
+    metadata = pd.read_csv(metadata_path)
+    viterbi = pd.read_csv(f"{hmm_prefix}_viterbi.csv")
+    gamma = pd.read_csv(f"{hmm_prefix}_gamma.csv")
+    params = pd.read_csv(params_path)
+
+    state_values = sorted(gamma["state"].dropna().astype(int).unique().tolist())
+    if state_values != list(range(len(state_values))):
+        raise ValueError(f"Gamma states must be contiguous from zero; found {state_values}")
+    gamma_wide = gamma.pivot(index=["sequence_id", "step_index"],
+                             columns="state", values="gamma").reset_index()
+    gamma_wide = gamma_wide.rename(
+        columns={state: f"gamma_state{state}" for state in state_values}
+    )
+    merged = observations.merge(
+        viterbi, on=["sequence_id", "step_index"], validate="one_to_one"
+    ).rename(columns={"state": "decoded_state"})
+    merged = merged.merge(
+        gamma_wide, on=["sequence_id", "step_index"], validate="one_to_one"
+    )
+    metadata_only = metadata.drop(columns=["exposure_fraction"], errors="ignore")
+    merged = merged.merge(
+        metadata_only, on=["sequence_id", "step_index"],
+        how="left", validate="one_to_one",
+    )
+
+    parameter_states = params.loc[params["kind"].eq("states"), "value1"]
+    if len(parameter_states) != 1 or int(parameter_states.iloc[0]) != len(state_values):
+        raise ValueError(
+            f"Parameter state count does not match gamma state count in {params_path}"
+        )
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    merged.to_csv(output_path, index=False)
+    print(f"Merged analysis CSV: {output_path} (k={len(state_values)}, rows={len(merged)})")
+    return merged
 
 
 def report_integrity(label, passed, detail):
@@ -317,7 +376,7 @@ def plot_state_emission_boxwhisker(nb, output_path):
                              gridspec_kw={"wspace": MULTIPANEL_WSPACE})
     channel_order = ["Active", "Infusions", "Inactive"]
     state_order = sorted(nb["index_a"].astype(int).unique().tolist())
-    state_colors = [COLORS["states"][state] for state in state_order]
+    state_colors = [state_color(state) for state in state_order]
 
     for ax, channel_name in zip(axes, channel_order):
         stats = []
@@ -371,7 +430,7 @@ def plot_state_emission_boxwhisker(nb, output_path):
         )
 
     handles = [
-        plt.Line2D([0], [0], color=COLORS["states"][state], lw=8, alpha=0.65, label=f"State {state}")
+        plt.Line2D([0], [0], color=state_color(state), lw=8, alpha=0.65, label=f"State {state}")
         for state in state_order
     ]
     fig.legend(handles=handles, title="State", frameon=False, loc="upper center",
@@ -542,7 +601,7 @@ def plot_behavioral_state_boxplots(merged, output_path):
     fig, axes = plt.subplots(1, 3, figsize=(16, 6), sharey=False,
                              gridspec_kw={"wspace": MULTIPANEL_WSPACE})
     state_order = sorted(merged["decoded_state"].dropna().astype(int).unique().tolist())
-    state_palette = [COLORS["states"][state] for state in state_order]
+    state_palette = [state_color(state) for state in state_order]
     for ax, channel, label in zip(axes, ["obs_active", "obs_infusions", "obs_inactive"],
                                   ["Active lever", "Infusions", "Inactive lever"]):
         sns.boxplot(data=merged, x="decoded_state", y=channel, ax=ax,
@@ -680,6 +739,8 @@ def main():
     parser.add_argument("--diagnostics-prefix", default=None)
     parser.add_argument("--merged-only", default=None,
                         help="Regenerate merged-data-based figures from an existing analysis_merged.csv.")
+    parser.add_argument("--merge-only", action="store_true",
+                        help="Merge one fitted HMM output into analysis_merged.csv without plotting.")
     parser.add_argument("--restyle-targets", action="store_true",
                         help="Regenerate the emissions and example 60-bin figures from analysis_merged.csv and params only.")
     args = parser.parse_args()
@@ -696,6 +757,20 @@ def main():
         regenerate_from_merged_only(args.merged_only, output_dir)
         return
 
+    if args.merge_only:
+        if not all([args.observations, args.metadata, args.hmm_prefix, args.output_dir]):
+            parser.error("observations, metadata, hmm_prefix, and output_dir are required with --merge-only")
+        out = Path(args.output_dir)
+        params_path = args.params or f"{args.hmm_prefix}_bw_final_params.csv"
+        merge_analysis(
+            args.observations,
+            args.metadata,
+            args.hmm_prefix,
+            params_path,
+            out / "analysis_merged.csv",
+        )
+        return
+
     if not all([args.observations, args.metadata, args.hmm_prefix, args.output_dir]):
         parser.error("observations, metadata, hmm_prefix, and output_dir are required unless --merged-only is used")
 
@@ -708,24 +783,20 @@ def main():
     if merged_path.exists():
         existing_merged = pd.read_csv(merged_path)
 
-    observations = pd.read_csv(args.observations)
-    metadata = pd.read_csv(args.metadata)
-    viterbi = pd.read_csv(f"{args.hmm_prefix}_viterbi.csv")
-    gamma = pd.read_csv(f"{args.hmm_prefix}_gamma.csv")
     params_prefix = args.diagnostics_prefix or args.hmm_prefix
-    params = pd.read_csv(args.params or f"{params_prefix}_bw_final_params.csv")
+    params_path = args.params or f"{params_prefix}_bw_final_params.csv"
+    observations = pd.read_csv(args.observations)
+    params = pd.read_csv(params_path)
     history = pd.read_csv(f"{params_prefix}_bw_loglik_history.csv")
     restarts = pd.read_csv(f"{params_prefix}_bw_restarts_summary.csv")
 
-    gamma_wide = gamma.pivot(index=["sequence_id", "step_index"],
-                             columns="state", values="gamma").reset_index()
-    gamma_wide = gamma_wide.rename(columns={s: f"gamma_state{s}" for s in range(3)})
-    merged = observations.merge(viterbi, on=["sequence_id", "step_index"], validate="one_to_one")
-    merged = merged.rename(columns={"state": "decoded_state"})
-    merged = merged.merge(gamma_wide, on=["sequence_id", "step_index"], validate="one_to_one")
-    metadata_only = metadata.drop(columns=["exposure_fraction"], errors="ignore")
-    merged = merged.merge(metadata_only, on=["sequence_id", "step_index"],
-                          how="left", validate="one_to_one")
+    merged = merge_analysis(
+        args.observations,
+        args.metadata,
+        args.hmm_prefix,
+        params_path,
+        merged_path,
+    )
     if existing_merged is not None:
         report_integrity(
             "analysis_merged baseline",
@@ -753,9 +824,12 @@ def main():
     if len(examples):
         fig, axes = plt.subplots(len(examples), 1, figsize=(13, 3.5 * len(examples)),
                                  squeeze=False, sharex=False)
-        palette = COLORS["states"]
         for ax, sequence_id in zip(axes[:, 0], examples):
             session = merged[merged.sequence_id == sequence_id].sort_values("step_index")
+            palette = {
+                int(state): state_color(state)
+                for state in session["decoded_state"].dropna().astype(int).unique()
+            }
             sns.scatterplot(data=session, x="step_index", y="obs_active",
                             hue="decoded_state", palette=palette, s=70, ax=ax, legend=True)
             ax.plot(session.step_index, session.obs_active, color="0.5", alpha=.5)
@@ -765,9 +839,13 @@ def main():
         save(fig, out / "example_session_timeseries.png",
              "Example switching-session time series")
 
-    occupancy = merged[[f"gamma_state{s}" for s in range(3)]].mean()
+    occupancy_columns = gamma_columns(merged)
+    occupancy = merged[occupancy_columns].mean()
     fig, ax = plt.subplots(figsize=(8, 6))
-    (100 * occupancy).plot.bar(ax=ax, color=[COLORS["states"][state] for state in range(3)])
+    occupancy_states = [int(column.removeprefix("gamma_state")) for column in occupancy_columns]
+    (100 * occupancy).plot.bar(
+        ax=ax, color=[state_color(state) for state in occupancy_states]
+    )
     ax.set(xlabel="Hidden state", ylabel="Mean posterior occupancy (%)",
            title="Overall posterior state occupancy")
     save(fig, out / "state_occupancy_overall.png", "Overall state occupancy")
@@ -783,7 +861,7 @@ def main():
                              sharey=True)
         grid.map_dataframe(
             sns.lineplot, x="day_index", y=f"gamma_state{high_state}",
-            marker="o", color=COLORS["states"][high_state]
+            marker="o", color=state_color(high_state)
         ).set_axis_labels("Acquisition day", "High-state probability")
         plt.suptitle("Acquisition trajectories by animal", y=1.02)
         plt.savefig(out / "state_occupancy_by_session_order.png", dpi=300, bbox_inches="tight")
@@ -800,7 +878,7 @@ def main():
 
     fig, ax = plt.subplots(figsize=(10, 6))
     sns.lineplot(data=history, x="iteration", y="total_log_likelihood", marker="o",
-                 color=COLORS["states"][0], ax=ax)
+                 color=state_color(0), ax=ax)
     ax.set(title="Baum-Welch log-likelihood convergence", ylabel="Total log-likelihood")
     save(fig, out / "loglik_convergence.png", "Log-likelihood convergence")
 
